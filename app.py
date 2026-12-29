@@ -7,6 +7,8 @@ from app.service.ai_service import generate_and_validate_test_cases
 from app.service.json_service import export_test_cases
 from app.service.excel_service import export_test_cases_to_excel
 from app.service.document_service import (extract_text_from_pdf,extract_text_from_docx)
+from app.service.evaluation_service import evaluate_test_case
+
 st.title("AI Test Case Generator")
 st.write("Generate test cases using AI.")
 
@@ -193,6 +195,21 @@ if st.button("Generate Test Cases"):
             result = generate_and_validate_test_cases(requirement)
 
         if result:
+            
+        # Evaluate generated test cases using GEval
+
+            evaluations = []
+
+            with st.spinner("Evaluating generated test cases..."):
+
+                for test_case in result.test_cases:
+
+                    evaluation = evaluate_test_case(
+                        requirement,
+                        test_case
+                    )
+
+                    evaluations.append(evaluation)
 
             requirement_id = save_requirement(
                 requirement_name=requirement_name.strip(),
@@ -264,8 +281,36 @@ if st.button("Generate Test Cases"):
 
             # Display newly generated test cases
 
+            # Display newly generated test cases
+
             st.dataframe(
                 [test_case.model_dump() for test_case in result.test_cases],
+                use_container_width=True
+            )
+
+            # Display GEval evaluation results
+
+            st.subheader("AI Evaluation Results")
+
+            evaluation_data = []
+
+            for test_case, evaluation in zip(
+                result.test_cases,
+                evaluations
+            ):
+                evaluation_data.append({
+                    "Test Case ID": test_case.test_case_id,
+                    "Scenario": test_case.scenario,
+                    "Score": evaluation["score"],
+                    "Status": (
+                        "Passed" if evaluation["passed"]
+                        else "Needs Review"
+                    ),
+                    "Feedback": evaluation["reason"]
+                })
+
+            st.dataframe(
+                evaluation_data,
                 use_container_width=True
             )
 

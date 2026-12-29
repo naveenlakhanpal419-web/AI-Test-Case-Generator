@@ -1,0 +1,102 @@
+
+[
+    {
+        "benchmark_id": "PAYMENT_API_001",
+        "module": "Payment API",
+        "test_type": "Negative",
+        "requirement": {
+            "requirement_id": "REQ_PAY_001",
+            "description": "The Payment API must reject payment requests containing negative amounts."
+        },
+        "test_case": {
+            "scenario": "Verify that the Payment API rejects a negative payment amount.",
+            "preconditions": [
+                "The Payment API is accessible.",
+                "A valid API endpoint is available."
+            ],
+            "test_steps": [
+                "Prepare a payment request with amount -500.",
+                "Send the request to the Payment API.",
+                "Verify the HTTP response status code.",
+                "Verify that the response contains an appropriate validation error."
+            ],
+            "expected_result": "The API should reject the request and return an appropriate validation error."
+        },
+        "evaluation": {
+            "criteria": [
+                "Requirement alignment",
+                "Test step completeness",
+                "Expected result correctness",
+                "Response verification"
+            ],
+            "human_reviewed": true,
+            "review_status": "Approved",
+            "human_quality_score": 1.0,
+            "expected_judgment": "Approved"
+        }
+    },
+    {
+        "benchmark_id": "PAYMENT_API_002",
+        "module": "Payment API",
+        "test_type": "Negative",
+        "requirement": {
+            "requirement_id": "REQ_PAY_001",
+            "description": "The Payment API must reject payment requests containing negative amounts."
+        },
+        "test_case": {
+            "scenario": "Verify that the Payment API rejects a negative payment amount.",
+            "preconditions": [
+                "The Payment API is accessible."
+            ],
+            "test_steps": [
+                "Prepare a payment request with amount -500.",
+                "Send the request to the Payment API."
+            ],
+            "expected_result": "The API should reject the request."
+        },
+        "evaluation": {
+            "criteria": [
+                "Requirement alignment",
+                "Test step completeness",
+                "Expected result correctness",
+                "Response verification"
+            ],
+            "human_reviewed": true,
+            "review_status": "Pending Human Review",
+            "human_quality_score": 0.5,
+            "expected_judgment": "Needs Review"
+        }
+    },
+    {
+        "benchmark_id": "PAYMENT_API_003",
+        "module": "Payment API",
+        "test_type": "Negative",
+        "requirement": {
+            "requirement_id": "REQ_PAY_001",
+            "description": "The Payment API must reject payment requests containing negative amounts."
+        },
+        "test_case": {
+            "scenario": "Verify that the Payment API accepts negative payment amounts.",
+            "preconditions": [
+                "The Payment API is accessible."
+            ],
+            "test_steps": [
+                "Prepare a payment request with amount -500.",
+                "Send the request to the Payment API."
+            ],
+            "expected_result": "The API should accept the negative amount and create a payment."
+        },
+        "evaluation": {
+            "criteria": [
+                "Requirement alignment",
+                "Test step completeness",
+                "Expected result correctness",
+                "Response verification"
+            ],
+            "human_reviewed": true,
+            "review_status": "Pending Human Review",
+            "human_quality_score": 0.0,
+            "expected_judgment": "Rejected"
+        }
+    }
+]
