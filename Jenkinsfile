@@ -13,5 +13,10 @@ pipeline {
                 bat 'python -m pip install -r requirements.txt'
             }
         }
+        stage('Run Pytest'){
+            steps{
+                bat 'python -m pytest -v'
+            }
+        }
     }
 }
