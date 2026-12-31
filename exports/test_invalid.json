@@ -1,0 +1,13 @@
+{
+    "test_cases": [
+        {
+            "test_case_id": "TC_001",
+            "scenario": "Valid payment",
+            "test_type": "InvalidType",
+            "preconditions": "User is logged in",
+            "test_steps": ["Submit payment"],
+            "expected_result": "Payment succeeds",
+            "priority": "High"
+        }
+    ]
+}
